@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Verificador de Email</title>
+</head>
+<body>
+
+<h2>Verificar Email</h2>
+
+<input type="text" id="email" placeholder="Digite o email">
+<button onclick="verificar()">Verificar</button>
+
+<p id="resultado"></p>
+
+<script>
+function verificar() {
+  const email = document.getElementById("email").value.trim();
+  const dominioCorreto = "irfibranetsgp.com.br";
+  const resultado = document.getElementById("resultado");
+
+  const partes = email.split("@");
+
+  if (partes.length !== 2) {
+    resultado.innerHTML = "❌ Email inválido";
+    return;
+  }
+
+  const dominioDigitado = partes[1];
+
+  if (dominioDigitado === dominioCorreto) {
+    resultado.innerHTML = "✅ Email correto";
+  } else {
+    resultado.innerHTML = "❌ Domínio incorreto";
+  }
+}
+</script>
+
+</body>
+</html>
